@@ -8,10 +8,10 @@
   <meta name="theme-color" content="#fff8ec" />
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>
+    /* Plus Jakarta Sans (SIL OFL 1.1, see fonts/OFL.txt), self-hosted: variable weight 400–800, Latin subset */
+    @font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format("woff2"); }
     :root { --cream: #fff8ec; --ink: #17203a; --muted: #4f5770; --blue: #1052af; --blue-hover: #0d4593; }
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 2rem 1.25rem; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--ink);
