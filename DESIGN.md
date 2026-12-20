@@ -95,4 +95,4 @@ The hero marks one word with a hand-drawn coral underline that draws itself in.
 
 ## Content still needed
 
-Domain email address, partner status and certifications, two or three anonymised case studies, team names with photos and LinkedIn profiles, office location, privacy policy.
+Partner status and certifications, two or three anonymised case studies, team names with photos and LinkedIn profiles, office location, privacy policy.

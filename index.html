@@ -30,7 +30,7 @@
     "logo": "https://www.nxtgenidentity.com/logo.png",
     "image": "https://www.nxtgenidentity.com/og-image.png",
     "description": "Identity governance consultancy that designs, builds and runs Saviynt and SailPoint: advisory, implementation, custom development and managed services.",
-    "email": "nxtgenidentity@gmail.com",
+    "email": "hello@nxtgenidentity.com",
     "sameAs": ["https://www.linkedin.com/company/nxtgenidentity"],
     "knowsAbout": ["Identity governance and administration", "Saviynt Identity Cloud", "SailPoint IdentityIQ", "SailPoint Identity Security Cloud", "Access certifications", "Role engineering"],
     "hasOfferCatalog": {
@@ -882,13 +882,13 @@
           <h2>Tell us about your identity program</h2>
           <p class="lead">Starting a rollout or fixing one that has stalled? Send a short description and we will set up a call.</p>
           <dl class="direct">
-            <div><dt>Email</dt><dd><a href="mailto:nxtgenidentity@gmail.com">nxtgenidentity@gmail.com</a></dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:hello@nxtgenidentity.com">hello@nxtgenidentity.com</a></dd></div>
             <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/company/nxtgenidentity" target="_blank" rel="noopener">linkedin.com/company/nxtgenidentity</a></dd></div>
           </dl>
         </div>
         <!-- Direct delivery: create a form at formspree.io, then paste its endpoint into data-endpoint (e.g. https://formspree.io/f/abcdwxyz).
              While data-endpoint is empty, the form opens a pre-filled email instead. -->
-        <form class="card form" id="contactForm" action="mailto:nxtgenidentity@gmail.com" method="post" enctype="text/plain" data-endpoint="">
+        <form class="card form" id="contactForm" action="mailto:hello@nxtgenidentity.com" method="post" enctype="text/plain" data-endpoint="">
           <input type="hidden" name="_subject" value="Website enquiry">
           <div class="hp" aria-hidden="true"><label for="f-gotcha">Leave this empty</label><input id="f-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
           <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" placeholder="Your name" required></div>
@@ -936,7 +936,7 @@
         </div>
         <nav aria-labelledby="ft-services"><h2 id="ft-services">Services</h2><ul><li><a href="#services">Advisory</a></li><li><a href="#services">Implementation</a></li><li><a href="#services">Custom development</a></li><li><a href="#services">Managed services</a></li></ul></nav>
         <nav aria-labelledby="ft-company"><h2 id="ft-company">Company</h2><ul><li><a href="#platforms">Platforms</a></li><li><a href="#approach">Approach</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></nav>
-        <div><h2>Contact</h2><ul><li><a href="mailto:nxtgenidentity@gmail.com">nxtgenidentity@gmail.com</a></li><li><a href="https://www.linkedin.com/company/nxtgenidentity" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+        <div><h2>Contact</h2><ul><li><a href="mailto:hello@nxtgenidentity.com">hello@nxtgenidentity.com</a></li><li><a href="https://www.linkedin.com/company/nxtgenidentity" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
       </div>
       <div class="foot-bottom"><p>© <span id="year">2026</span> NxtGen Identity Solutions</p></div>
     </div>
@@ -1139,7 +1139,7 @@
     if (!endpoint) {
       const subject = `Enquiry from ${v('name')}${v('company') ? ', ' + v('company') : ''}`;
       const body = `${v('message')}\n\n${v('name')}\n${v('company')}\n${v('email')}`;
-      location.href = `mailto:nxtgenidentity@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      location.href = `mailto:hello@nxtgenidentity.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       return;
     }
     const send = form.querySelector('button[type=submit]');
@@ -1151,7 +1151,7 @@
       formStatus.classList.add('ok'); formStatus.textContent = `Thanks, your message has been sent. We'll reply to you by email.`;
     } catch (err) {
       formStatus.classList.add('err');
-      formStatus.innerHTML = 'Your message didn’t send. Please try again, or email <a href="mailto:nxtgenidentity@gmail.com">nxtgenidentity@gmail.com</a>.';
+      formStatus.innerHTML = 'Your message didn’t send. Please try again, or email <a href="mailto:hello@nxtgenidentity.com">hello@nxtgenidentity.com</a>.';
     } finally { send.disabled = false; }
   });
 </script>
