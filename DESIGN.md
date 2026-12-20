@@ -30,7 +30,7 @@ Status pills use the soft tint as background with a dark shade of the same hue f
 
 ## Typography
 
-Plus Jakarta Sans, 400–800.
+Plus Jakarta Sans, 400–800, self-hosted from `fonts/` (one variable Latin file, SIL OFL licence alongside), so pages make no third-party requests.
 
 | Style | Size / line height | Weight |
 |---|---|---|
@@ -65,6 +65,8 @@ The hero marks one word with a hand-drawn coral underline that draws itself in.
 - **Service tabs**: accessible tablist (arrow keys, Home, End); each panel has copy and an animated mock-up.
 - **Timeline**: one colored bar per phase; the ongoing phase is striped.
 - **Stat tiles**: tinted cards with large count-up numbers.
+- **Call-to-action band**: yellow rounded panel with ink outline and hard shadow, heading and one primary button, two floating keys.
+- **FAQ**: native `details` accordions in white cards; the plus icon turns into a cross when open.
 - **Form**: cream fields with ink outline; focus shows a yellow ring.
 - **Footer**: ink background, yellow column headings.
 
@@ -84,6 +86,8 @@ The hero marks one word with a hand-drawn coral underline that draws itself in.
 - **Scroll**: sections fade and rise 28px, staggered 90ms; timeline bars grow from the left; stats count up.
 - **Ticker**: capability list scrolls at 45s per loop, pauses on hover, edges fade.
 - **Closing band**: a row of doors; one swings open on a 7s loop while keys float above.
+- **Depth**: floating decorations drift at different speeds as the page scrolls (at most 48px), using the `translate` property so it stacks with their float animation.
+- **Tilt**: identity, platform and principle cards lean up to 4° toward the pointer, on mouse and trackpad only.
 - **Pause control**: a small button fixed at the bottom left pauses every looping animation (CSS, SVG and the demo) and is remembered between visits. It meets WCAG 2.2.2. Entrance animations still play once.
 - **Reduced motion**: CSS animations off, SVG animations paused, the demo shows its finished state, content appears in place; the pause button is hidden.
 
