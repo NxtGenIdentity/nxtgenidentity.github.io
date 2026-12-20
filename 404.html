@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Page not found — NxtGen Identity Solutions</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#fff8ec" />
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --cream: #fff8ec; --ink: #17203a; --muted: #4f5770; --blue: #1052af; --blue-hover: #0d4593; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 2rem 1.25rem; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--ink);
+      background: radial-gradient(40rem 30rem at 50% 30%, #fff1cc 0%, rgb(255 241 204 / 0) 70%), var(--cream); -webkit-font-smoothing: antialiased; }
+    main { max-width: 34rem; text-align: center; display: grid; justify-items: center; gap: 1.25rem; }
+    svg { width: 13rem; height: auto; }
+    .brand { display: inline-flex; align-items: center; gap: .625rem; font-weight: 800; text-decoration: none; color: var(--ink); }
+    .brand img { width: 2rem; height: 2rem; }
+    h1 { margin: 0; font-size: clamp(2rem, 6vw, 2.75rem); line-height: 1.1; letter-spacing: -.03em; font-weight: 800; }
+    p { margin: 0; font-size: 1.125rem; line-height: 1.6; color: var(--muted); }
+    .btn { display: inline-flex; align-items: center; gap: .5rem; font: 700 .9375rem/1.4 inherit; font-family: inherit; text-decoration: none; padding: .875rem 1.5rem; border-radius: 999px;
+      border: 1.5px solid var(--ink); background: var(--blue); color: #fff; box-shadow: 0 3px 0 var(--ink); transition: transform 600ms cubic-bezier(.2, 1.8, .4, 1), background-color 150ms ease; }
+    .btn:hover { background: var(--blue-hover); transform: translateY(-2px); }
+    :focus-visible { outline: 2.5px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+    @media (prefers-reduced-motion: no-preference) { .key { animation: bob 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; } }
+    @keyframes bob { 50% { transform: translateY(-6px) rotate(6deg); } }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="brand" href="/"><img src="/logo.svg" alt="" width="32" height="32">NxtGen Identity Solutions</a>
+    <svg viewBox="0 0 200 170" aria-hidden="true">
+      <path d="M0 160h200" stroke="#17203a" stroke-width="3" stroke-linecap="round"/>
+      <path d="M62 160V58a38 38 0 0 1 76 0v102z" fill="#5aa9f5" stroke="#17203a" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M78 160V66a22 22 0 0 1 44 0v94" fill="none" stroke="#17203a" stroke-width="2" stroke-opacity=".35"/>
+      <circle cx="124" cy="112" r="5" fill="#17203a"/>
+      <g class="key"><circle cx="40" cy="40" r="11" fill="#ffc23d" stroke="#17203a" stroke-width="2.5"/><circle cx="40" cy="40" r="4" fill="#fff8ec" stroke="#17203a" stroke-width="2.5"/><path d="M51 40h28v7m-8-7v6" fill="none" stroke="#17203a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+    </svg>
+    <h1>This page doesn't exist</h1>
+    <p>The link may be out of date, or the address may have a typo.</p>
+    <a class="btn" href="/">Go to the home page <span aria-hidden="true">→</span></a>
+  </main>
+</body>
+</html>

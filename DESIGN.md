@@ -84,7 +84,8 @@ The hero marks one word with a hand-drawn coral underline that draws itself in.
 - **Scroll**: sections fade and rise 28px, staggered 90ms; timeline bars grow from the left; stats count up.
 - **Ticker**: capability list scrolls at 45s per loop, pauses on hover, edges fade.
 - **Closing band**: a row of doors; one swings open on a 7s loop while keys float above.
-- **Reduced motion**: CSS animations off, SVG animations paused, the demo shows its finished state, content appears in place.
+- **Pause control**: a small button fixed at the bottom left pauses every looping animation (CSS, SVG and the demo) and is remembered between visits. It meets WCAG 2.2.2. Entrance animations still play once.
+- **Reduced motion**: CSS animations off, SVG animations paused, the demo shows its finished state, content appears in place; the pause button is hidden.
 
 ## Imagery
 

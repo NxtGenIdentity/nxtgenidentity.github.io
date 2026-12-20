@@ -21,6 +21,30 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="NxtGen Identity Solutions: identity governance on Saviynt and SailPoint" />
   <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "NxtGen Identity Solutions",
+    "url": "https://www.nxtgenidentity.com/",
+    "logo": "https://www.nxtgenidentity.com/logo.png",
+    "image": "https://www.nxtgenidentity.com/og-image.png",
+    "description": "Identity governance consultancy that designs, builds and runs Saviynt and SailPoint: advisory, implementation, custom development and managed services.",
+    "email": "nxtgenidentity@gmail.com",
+    "sameAs": ["https://www.linkedin.com/company/nxtgenidentity"],
+    "knowsAbout": ["Identity governance and administration", "Saviynt Identity Cloud", "SailPoint IdentityIQ", "SailPoint Identity Security Cloud", "Access certifications", "Role engineering"],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Services",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Advisory", "description": "IAM roadmaps and maturity assessments." } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Implementation", "description": "Platform deployment, application onboarding and joiner-mover-leaver automation." } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom development", "description": "Connectors, rules, workflows and SailPoint plugins." } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Managed services", "description": "Monitoring, health checks, upgrades and enhancements." } }
+      ]
+    }
+  }
+  </script>
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -334,6 +358,25 @@
     .field input:focus, .field textarea:focus { outline: none; background: var(--white); box-shadow: 0 0 0 4px var(--sun); }
     .form .btn { justify-self: start; }
     .form-note { margin: 0; font-size: .8125rem; color: var(--ink-muted); }
+    .form-status { margin: 0; font-size: .9375rem; font-weight: 600; }
+    .form-status:empty { display: none; }
+    .form-status.ok { padding: .75rem 1rem; border-radius: 12px; background: var(--mint-soft); color: #0b6b55; }
+    .form-status.err { padding: .75rem 1rem; border-radius: 12px; background: var(--coral-soft); color: #b3361a; }
+    .form-status a { color: inherit; }
+    .btn:disabled { opacity: .6; cursor: progress; }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    /* pause / play for all looping animation (WCAG 2.2.2) */
+    .motion-btn { position: fixed; left: 1rem; bottom: 1rem; z-index: 40; display: inline-flex; align-items: center; gap: .5rem; padding: .5rem .875rem .5rem .625rem;
+      border-radius: 999px; border: 1.5px solid var(--ink); background: var(--white); color: var(--ink); font: 700 .8125rem var(--sans); box-shadow: 0 3px 0 var(--ink); cursor: pointer;
+      transition: transform 400ms var(--overshoot); }
+    .motion-btn:active { transform: scale(.95); }
+    .motion-btn[hidden] { display: none; }
+    .motion-btn svg { width: 1.125rem; height: 1.125rem; flex: none; }
+    .motion-btn .i-play, .motion-btn.is-paused .i-pause { display: none; }
+    .motion-btn.is-paused .i-play { display: block; }
+    .paused :is(.float, .cloud, .spin-slow, .spin-rev, .hub-pulse, .link, .ticker-track, .swing, .blink, .look, .bulb, .gear, .tline, .caret, .door-leaf, .bar-fill) { animation-play-state: paused !important; }
 
     /* closing illustrated band: a row of doors, one opening, with keys floating */
     .doors { padding: 0; height: 15rem; background: var(--cream-2); overflow: hidden; border-top: 1.5px solid var(--ink); }
@@ -441,7 +484,13 @@
       .fc-1 { left: 0; top: 0; } .fc-2 { right: 0; bottom: 2%; }
       .float-card { min-width: 0; font-size: .75rem; padding: .625rem .75rem; }
       .deco.hide-sm { display: none; }
-      .doors { height: 11rem; }
+      .doors { height: 10rem; }
+      .doors svg { width: max(100%, 56rem); }
+      .scene { max-width: 24rem; }
+      .hero-body { gap: 2.5rem; }
+      .reviews li:nth-child(n+4) { display: none; }
+      .motion-btn { padding: .625rem; }
+      .motion-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     }
     @media (max-width: 30rem) {
       .stats { grid-template-columns: 1fr; }
@@ -577,6 +626,12 @@
     </div>
   </section>
 
+  <button class="motion-btn" id="motionBtn" type="button">
+    <svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#ffc23d" stroke="#17203a" stroke-width="1.5"/><path d="M8 6.5v7M12 6.5v7" stroke="#17203a" stroke-width="2" stroke-linecap="round"/></svg>
+    <svg class="i-play" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#2fbf9b" stroke="#17203a" stroke-width="1.5"/><path d="M8.25 6.5l5 3.5-5 3.5z" fill="#17203a" stroke="#17203a" stroke-width="1.2" stroke-linejoin="round"/></svg>
+    <span>Pause animations</span>
+  </button>
+
   <section class="proof" aria-label="Platforms we deliver on">
     <div class="wrap">
       <p>Delivery experience on</p>
@@ -688,10 +743,11 @@
           <div class="demo-side">
             <div class="donut"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="50"/><circle class="val" id="donutVal" cx="60" cy="60" r="50"/></svg><output id="donutOut">0/5<span>reviewed</span></output></div>
             <div class="tally"><div><span>Kept</span><b id="kept">0</b></div><div><span>Revoked</span><b id="revoked">0</b></div><div><span>Pending</span><b id="pending">5</b></div></div>
-            <div class="toast" id="toast"><span aria-hidden="true">✓</span> Revocations sent to SAP and Oracle through their connectors</div>
+            <div class="toast" id="toast"><span aria-hidden="true">✓</span> Revocations sent to each application through its connector</div>
           </div>
         </div>
         <p class="demo-caption">Illustrative example with sample data</p>
+        <p class="sr-only" id="demoLive" aria-live="polite"></p>
       </div>
     </section>
 
@@ -830,14 +886,18 @@
             <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/company/nxtgenidentity" target="_blank" rel="noopener">linkedin.com/company/nxtgenidentity</a></dd></div>
           </dl>
         </div>
-        <!-- No backend on GitHub Pages: the form opens a pre-filled email. To receive submissions directly, point action= at a form service (e.g. Formspree) and drop the script handler. -->
-        <form class="card form" id="contactForm" action="mailto:nxtgenidentity@gmail.com" method="post" enctype="text/plain">
+        <!-- Direct delivery: create a form at formspree.io, then paste its endpoint into data-endpoint (e.g. https://formspree.io/f/abcdwxyz).
+             While data-endpoint is empty, the form opens a pre-filled email instead. -->
+        <form class="card form" id="contactForm" action="mailto:nxtgenidentity@gmail.com" method="post" enctype="text/plain" data-endpoint="">
+          <input type="hidden" name="_subject" value="Website enquiry">
+          <div class="hp" aria-hidden="true"><label for="f-gotcha">Leave this empty</label><input id="f-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
           <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" placeholder="Your name" required></div>
           <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization" placeholder="Company name"></div>
           <div class="field full"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="name@company.com" required></div>
           <div class="field full"><label for="f-msg">How can we help?</label><textarea id="f-msg" name="message" placeholder="Platform, number of identities, timeline" required></textarea></div>
           <button class="btn btn-primary full" type="submit">Send message <span class="arrow" aria-hidden="true">→</span></button>
           <p class="form-note full">Opens your email app with the message filled in.</p>
+          <p class="form-status full" id="formStatus" role="status"></p>
         </form>
       </div>
     </section>
@@ -913,17 +973,35 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   [hero, ...document.querySelectorAll('main section[id]')].forEach(s => spy.observe(s));
 
-  // Reduced motion: freeze the SVG (SMIL) animations too
+  // Motion: off under reduced motion; visitors can also pause it with the button (remembered between visits)
   const scene = document.querySelector('.scene svg');
-  if (calm.matches) scene.pauseAnimations();
-  calm.addEventListener('change', () => calm.matches ? scene.pauseAnimations() : scene.unpauseAnimations());
+  const motionBtn = document.getElementById('motionBtn');
+  let paused = false;
+  try { paused = localStorage.getItem('nxg-motion') === 'paused'; } catch (e) {}
+  const moving = () => !calm.matches && !paused;
+  const motionWatchers = [];
+  function applyMotion() {
+    document.documentElement.classList.toggle('paused', paused);
+    moving() ? scene.unpauseAnimations() : scene.pauseAnimations();
+    motionBtn.hidden = calm.matches;
+    motionBtn.classList.toggle('is-paused', paused);
+    motionBtn.querySelector('span').textContent = paused ? 'Play animations' : 'Pause animations';
+    motionWatchers.forEach(fn => fn(moving()));
+  }
+  motionBtn.addEventListener('click', () => {
+    paused = !paused;
+    try { localStorage.setItem('nxg-motion', paused ? 'paused' : 'on'); } catch (e) {}
+    applyMotion();
+  });
+  calm.addEventListener('change', applyMotion);
 
   // Hero: application chips tick green one after another, as if provisioned
   const chips = [...document.querySelectorAll('.chip')];
-  if (!calm.matches) { let c = 0; setInterval(() => { chips.forEach((ch, i) => ch.classList.toggle('on', i === c)); c = (c + 1) % chips.length; }, 1100); }
+  let c = 0;
+  setInterval(() => { if (!moving()) return; chips.forEach((ch, i) => ch.classList.toggle('on', i === c)); c = (c + 1) % chips.length; }, 1100);
   // Hero: access request card flips between pending and approved
   const req = document.getElementById('reqStatus');
-  if (!calm.matches) setInterval(() => { const w = req.classList.toggle('wait'); req.textContent = w ? 'Pending' : 'Approved'; }, 2600);
+  setInterval(() => { if (!moving()) return; const w = req.classList.toggle('wait'); req.textContent = w ? 'Pending' : 'Approved'; }, 2600);
 
   // Scroll reveal with stagger; stats count up
   const groups = ['.head', '.idcard', '.platform', '.demo', '.tablist', '.phase', '.stat', '.principles li', '.form'];
@@ -954,48 +1032,61 @@
 
   // Self-playing access review: rows are decided one by one, then revocations are sent; loops while visible.
   (() => {
-    const rows = [...document.querySelectorAll('#reviews li')];
+    const allRows = [...document.querySelectorAll('#reviews li')];
     const plan = ['Keep', 'Revoke', 'Keep', 'Revoke', 'Keep'];
     const donut = document.getElementById('donutVal'), out = document.getElementById('donutOut');
     const kept = document.getElementById('kept'), revoked = document.getElementById('revoked'), pending = document.getElementById('pending');
-    const toast = document.getElementById('toast'), state = document.getElementById('demoState');
+    const toast = document.getElementById('toast'), state = document.getElementById('demoState'), live = document.getElementById('demoLive');
     const C = 2 * Math.PI * 50;
-    let timer = null, step = 0, visible = false;
+    let rows = allRows, timer = null, inner = null, step = 0, visible = false, announced = false;
+    // phones show fewer rows (CSS hides the rest), so count only the visible ones
+    const visibleRows = () => allRows.filter(r => getComputedStyle(r).display !== 'none');
+    const revokes = n => plan.slice(0, n).filter(p => p === 'Revoke').length;
     const set = (n, k, r) => {
       donut.style.strokeDasharray = `${C * n / rows.length} ${C}`;
       out.innerHTML = `${n}/${rows.length}<span>reviewed</span>`;
       kept.textContent = k; revoked.textContent = r; pending.textContent = rows.length - n;
     };
+    const complete = () => {
+      const r = revokes(rows.length);
+      rows.forEach(row => row.classList.remove('active'));
+      toast.classList.add('show'); state.className = 'status'; state.textContent = 'Complete';
+      // screen readers hear the outcome once, not every loop
+      if (!announced) { live.textContent = `Example review complete: ${rows.length - r} access rights kept, ${r} revoked and sent back to the applications.`; announced = true; }
+    };
     const reset = () => {
-      rows.forEach(r => { r.classList.remove('active'); const s = r.querySelector('.status'); s.className = 'status wait'; s.textContent = 'Pending'; });
+      rows = visibleRows();
+      allRows.forEach(r => { r.classList.remove('active'); const s = r.querySelector('.status'); s.className = 'status wait'; s.textContent = 'Pending'; });
       toast.classList.remove('show'); state.className = 'status wait'; state.textContent = 'In progress'; set(0, 0, 0); step = 0;
     };
     const finish = () => {
-      rows.forEach((r, i) => { const s = r.querySelector('.status'); s.className = 'status' + (plan[i] === 'Revoke' ? ' no' : ''); s.textContent = plan[i]; });
-      set(rows.length, 3, 2); toast.classList.add('show'); state.className = 'status'; state.textContent = 'Complete';
+      rows = visibleRows();
+      allRows.forEach((r, i) => { const s = r.querySelector('.status'); s.className = 'status' + (plan[i] === 'Revoke' ? ' no' : ''); s.textContent = plan[i]; });
+      const r = revokes(rows.length);
+      set(rows.length, rows.length - r, r); complete();
     };
+    const stop = () => { clearTimeout(timer); clearTimeout(inner); timer = null; };
     const tick = () => {
       if (step < rows.length) {
         rows.forEach((r, i) => r.classList.toggle('active', i === step));
         const s = rows[step].querySelector('.status');
-        setTimeout(() => {
+        inner = setTimeout(() => {
           s.className = 'status pop' + (plan[step] === 'Revoke' ? ' no' : ''); s.textContent = plan[step];
           setTimeout(() => s.classList.remove('pop'), 350);
-          const done = step + 1, r = plan.slice(0, done).filter(p => p === 'Revoke').length;
+          const done = step + 1, r = revokes(done);
           set(done, done - r, r); step++;
         }, 650);
         timer = setTimeout(tick, 1400);
       } else {
-        rows.forEach(r => r.classList.remove('active'));
-        toast.classList.add('show'); state.className = 'status'; state.textContent = 'Complete';
-        timer = setTimeout(() => { reset(); if (visible) timer = setTimeout(tick, 800); }, 4200);
+        complete();
+        timer = setTimeout(() => { reset(); timer = visible && moving() ? setTimeout(tick, 800) : null; }, 4200);
       }
     };
-    if (calm.matches) { finish(); return; }
+    const start = () => { if (!timer && visible && moving()) { reset(); timer = setTimeout(tick, 600); } };
+    motionWatchers.push(on => { if (on) start(); else { stop(); finish(); } });
     new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
-      if (visible && !timer) { reset(); timer = setTimeout(tick, 600); }
-      if (!visible) { clearTimeout(timer); timer = null; }
+      if (visible) start(); else if (timer) stop();
     }, { threshold: .35 }).observe(document.getElementById('demoBox'));
   })();
 
@@ -1007,7 +1098,7 @@
     const playConns = () => {
       connTimers.forEach(clearTimeout); connTimers = [];
       conns.forEach(s => s.className = 'status wait');
-      conns.forEach((s, i) => connTimers.push(setTimeout(() => s.className = 'status', calm.matches ? 0 : 600 + i * 650)));
+      conns.forEach((s, i) => connTimers.push(setTimeout(() => s.className = 'status', moving() ? 600 + i * 650 : 0)));
     };
     const select = (tab, focus) => {
       tabs.forEach(t => {
@@ -1032,14 +1123,36 @@
       .observe(document.querySelector('.tablist').parentElement);
   })();
 
-  // Contact form: compose a readable email
+  applyMotion();
+
+  // Contact form: posts to the form service in data-endpoint when one is set; otherwise composes an email
   const form = document.getElementById('contactForm');
-  form.addEventListener('submit', e => {
+  const formStatus = document.getElementById('formStatus');
+  const endpoint = form.dataset.endpoint;
+  if (endpoint) {
+    form.action = endpoint; form.removeAttribute('enctype');
+    form.querySelector('.form-note').textContent = 'Your message comes straight to our inbox, and we reply by email.';
+  }
+  form.addEventListener('submit', async e => {
     e.preventDefault();
     const v = n => form.elements[n].value.trim();
-    const subject = `Enquiry from ${v('name')}${v('company') ? ', ' + v('company') : ''}`;
-    const body = `${v('message')}\n\n${v('name')}\n${v('company')}\n${v('email')}`;
-    location.href = `mailto:nxtgenidentity@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    if (!endpoint) {
+      const subject = `Enquiry from ${v('name')}${v('company') ? ', ' + v('company') : ''}`;
+      const body = `${v('message')}\n\n${v('name')}\n${v('company')}\n${v('email')}`;
+      location.href = `mailto:nxtgenidentity@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      return;
+    }
+    const send = form.querySelector('button[type=submit]');
+    send.disabled = true; formStatus.className = 'form-status full'; formStatus.textContent = 'Sending…';
+    try {
+      const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(res.status);
+      form.reset();
+      formStatus.classList.add('ok'); formStatus.textContent = `Thanks, your message has been sent. We'll reply to you by email.`;
+    } catch (err) {
+      formStatus.classList.add('err');
+      formStatus.innerHTML = 'Your message didn’t send. Please try again, or email <a href="mailto:nxtgenidentity@gmail.com">nxtgenidentity@gmail.com</a>.';
+    } finally { send.disabled = false; }
   });
 </script>
 </body>
